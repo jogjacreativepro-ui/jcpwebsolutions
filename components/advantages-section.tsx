@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
+import { SpotlightGrid } from "@/components/spotlight-grid";
 
 type AdvantageVariant = "primary" | "accent" | "standard" | "wide";
 
@@ -110,7 +111,7 @@ export function AdvantagesSection() {
           </p>
         </div>
 
-        <div className="advantage-grid">
+        <SpotlightGrid className="advantage-grid">
           {advantages.map((item) => {
             const Icon = item.icon;
             const variantClass =
@@ -119,6 +120,7 @@ export function AdvantagesSection() {
             return (
               <article
                 className={`advantage-card${variantClass}`}
+                data-spot-hover="false"
                 key={item.number}
               >
                 <span className="advantage-card-number" aria-hidden="true">
@@ -150,7 +152,7 @@ export function AdvantagesSection() {
               </article>
             );
           })}
-        </div>
+        </SpotlightGrid>
       </div>
     </section>
   );

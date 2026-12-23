@@ -1,5 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
-import Link from "next/link";
+import { ServiceTiltCard } from "@/components/service-tilt-card";
 import { getServiceIcon } from "@/lib/service-icons";
 
 export interface ServiceGridItem {
@@ -10,6 +10,18 @@ export interface ServiceGridItem {
 }
 
 export function ServicesGrid({ services }: { services: readonly ServiceGridItem[] }) {
+  if (services.length === 0) {
+    return (
+      <div className="service-cards-empty" role="status">
+        <h3>Daftar jenis website sedang diperbarui</h3>
+        <p>Hubungi tim kami lewat bagian kontak untuk membahas jenis website yang sesuai dengan bisnis Anda.</p>
+        <a className="button" href="#contact">
+          Konsultasi kebutuhan website
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className="service-cards">
       {services.map(({ slug, title, description, examples }, index) => {
@@ -17,14 +29,16 @@ export function ServicesGrid({ services }: { services: readonly ServiceGridItem[
         const isFeatured = slug === "website-custom";
 
         return (
-          <Link
+          <ServiceTiltCard
             className={`service-card${isFeatured ? " is-featured" : ""}`}
             href={`/layanan/${slug}`}
-            scroll={false}
             key={slug}
           >
-            <span className="service-card-watermark" aria-hidden="true">
-              <Icon size={148} strokeWidth={1.25} />
+            <span className="service-card-backdrop" aria-hidden="true">
+              <span className="service-card-glare" />
+              <span className="service-card-watermark">
+                <Icon size={148} strokeWidth={1.25} />
+              </span>
             </span>
             <span className="service-card-top">
               <span className="service-card-number" aria-hidden="true">
@@ -45,7 +59,7 @@ export function ServicesGrid({ services }: { services: readonly ServiceGridItem[
               <span>Lihat detail layanan</span>
               <ArrowRight className="service-card-cta-icon" size={16} aria-hidden="true" />
             </span>
-          </Link>
+          </ServiceTiltCard>
         );
       })}
     </div>

@@ -3071,34 +3071,120 @@ main#main {
 .services .service-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
   align-items: stretch;
+}
+
+.services .service-cards-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px 24px;
+  border: 1px solid #d2ddf0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--palette-navy);
+}
+
+.services .service-cards-empty h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+
+.services .service-cards-empty p {
+  margin: 0 0 6px;
+  max-width: 52ch;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .services .service-cards .service-card {
   position: relative;
-  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  min-height: 332px;
-  padding: 22px 22px 20px !important;
-  border: 1px solid #dbe4f3;
-  border-top: 2px solid var(--palette-blue);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(6, 36, 90, .035);
+  border-radius: 14px;
+  perspective: 1000px;
+  cursor: pointer;
   transform: none;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
-.services .service-cards .service-card > :not(.service-card-watermark) {
+.services .service-cards .service-card:focus-visible {
+  outline: 3px solid var(--palette-blue);
+  outline-offset: 4px;
+}
+
+.services .service-cards .service-card.is-featured:focus-visible {
+  outline: 3px solid #06245a;
+  outline-offset: 4px;
+}
+
+.services .service-cards .service-card-surface {
+  --tilt-rx: 0deg;
+  --tilt-ry: 0deg;
+  --tilt-gx: 50%;
+  --tilt-gy: 50%;
+  --tilt-sx: 0;
+  --tilt-sy: 0;
+  --tilt-depth: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 336px;
+  padding: 24px 22px 20px;
+  border: 1px solid #d2ddf0;
+  border-top: 2.5px solid var(--palette-blue);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(6, 36, 90, .04);
+  transform: rotateX(var(--tilt-rx)) rotateY(var(--tilt-ry)) translate3d(0, 0, 0);
+  scale: 1;
+  transform-style: preserve-3d;
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, scale .16s ease;
+}
+
+.services .service-cards .service-card:hover .service-card-surface,
+.services .service-cards .service-card-surface[data-tilting="true"] {
+  will-change: transform;
+}
+
+.services .service-cards .service-card-surface[data-tilting="true"] {
+  --tilt-depth: 1;
+}
+
+.services .service-cards .service-card-surface > :not(.service-card-backdrop) {
   position: relative;
   z-index: 1;
 }
 
-.services .service-cards .service-card::before {
-  display: none;
-  content: none;
+.services .service-cards .service-card-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.services .service-cards .service-card-glare {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--tilt-gx) var(--tilt-gy),
+    rgba(0, 71, 189, 0.085),
+    rgba(255, 255, 255, 0) 68%
+  );
+  transition: opacity .22s ease;
+}
+
+.services .service-cards .service-card-surface[data-tilting="true"] .service-card-glare {
+  opacity: 1;
 }
 
 .services .service-cards .service-card .service-card-watermark {
@@ -3112,9 +3198,9 @@ main#main {
   height: 148px;
   color: var(--palette-blue);
   opacity: 0.11;
-  transform: rotate(-10deg);
+  transform: translate3d(calc(var(--tilt-sx) * 10px), calc(var(--tilt-sy) * 10px), 0) rotate(-10deg);
   pointer-events: none;
-  transition: opacity .24s ease, transform .24s ease;
+  transition: opacity .24s ease;
 }
 
 .services .service-cards .service-card .service-card-watermark svg {
@@ -3125,24 +3211,19 @@ main#main {
 .services .service-cards .service-card:hover .service-card-watermark,
 .services .service-cards .service-card:focus-visible .service-card-watermark {
   opacity: 0.16;
-  transform: rotate(-6deg) scale(1.04);
 }
 
-.services .service-cards .service-card:hover,
-.services .service-cards .service-card:focus-visible {
-  transform: translateY(-3px);
-  border-color: #9bb8ed;
+.services .service-cards .service-card:hover .service-card-surface,
+.services .service-cards .service-card:focus-visible .service-card-surface {
+  border-color: #5a84d6;
   border-top-color: var(--palette-blue);
-  box-shadow: 0 14px 30px rgba(6, 36, 90, .09);
+  box-shadow:
+    calc(var(--tilt-sx) * 14px) calc(16px + var(--tilt-sy) * 10px) 34px rgba(6, 36, 90, .13),
+    0 3px 10px rgba(6, 36, 90, .06);
 }
 
-.services .service-cards .service-card:focus-visible {
-  outline: 3px solid var(--palette-blue);
-  outline-offset: 3px;
-}
-
-.services .service-cards .service-card:active {
-  transform: translateY(-1px);
+.services .service-cards .service-card:active .service-card-surface {
+  scale: 0.985;
 }
 
 .services .service-cards .service-card .service-card-top {
@@ -3171,6 +3252,7 @@ main#main {
   font-weight: 650;
   letter-spacing: -.03em;
   line-height: 1.3;
+  transition: color .2s ease;
 }
 
 .services .service-cards .service-card:hover h3,
@@ -3178,8 +3260,7 @@ main#main {
   color: var(--palette-blue);
 }
 
-.services .service-cards .service-card .service-card-description,
-.services .service-cards .service-card:not(:hover):not(:focus-visible) .service-card-description {
+.services .service-cards .service-card .service-card-description {
   min-height: 0;
   margin: 0;
   color: #334155;
@@ -3187,8 +3268,7 @@ main#main {
   line-height: 1.6;
 }
 
-.services .service-cards .service-card .service-card-list,
-.services .service-cards .service-card:not(:hover):not(:focus-visible) .service-card-list {
+.services .service-cards .service-card .service-card-list {
   display: grid;
   gap: 8px;
   margin: 16px 0 20px;
@@ -3205,8 +3285,7 @@ main#main {
   gap: 9px;
 }
 
-.services .service-cards .service-card .service-card-list svg,
-.services .service-cards .service-card:not(:hover):not(:focus-visible) .service-card-list svg {
+.services .service-cards .service-card .service-card-list svg {
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
@@ -3216,8 +3295,7 @@ main#main {
   color: var(--palette-blue);
 }
 
-.services .service-cards .service-card .service-card-cta,
-.services .service-cards .service-card:not(:hover):not(:focus-visible) .service-card-cta {
+.services .service-cards .service-card .service-card-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3225,7 +3303,7 @@ main#main {
   min-height: 44px;
   margin: auto 0 0;
   padding: 0 14px;
-  border: 1px solid #d4e0f3;
+  border: 1px solid #c9d8f2;
   border-radius: 8px;
   background: #f1f5ff;
   color: #06245a;
@@ -3241,8 +3319,7 @@ main#main {
   color: #fff;
 }
 
-.services .service-cards .service-card .service-card-cta-icon,
-.services .service-cards .service-card:not(:hover):not(:focus-visible) .service-card-cta-icon {
+.services .service-cards .service-card .service-card-cta-icon {
   width: 24px;
   height: 24px;
   padding: 4px;
@@ -3261,29 +3338,34 @@ main#main {
   color: #040506;
 }
 
-.services .service-cards .service-card.is-featured {
+.services .service-cards .service-card.is-featured .service-card-surface {
   border-color: #06245a;
-  border-top: 2px solid var(--palette-yellow);
+  border-top: 2.5px solid var(--palette-yellow);
   background: #06245a;
   color: #fff;
   box-shadow: 0 14px 32px rgba(6, 36, 90, .18);
 }
 
-.services .service-cards .service-card.is-featured:hover,
-.services .service-cards .service-card.is-featured:focus-visible {
-  border-color: #0b2e6e;
+.services .service-cards .service-card.is-featured:hover .service-card-surface,
+.services .service-cards .service-card.is-featured:focus-visible .service-card-surface {
+  border-color: #16408f;
   border-top-color: var(--palette-yellow);
   background: #0b2e6e;
-  box-shadow: 0 18px 36px rgba(6, 36, 90, .24);
+  box-shadow:
+    calc(var(--tilt-sx) * 16px) calc(20px + var(--tilt-sy) * 12px) 40px rgba(6, 36, 90, .28),
+    0 4px 14px rgba(6, 36, 90, .16);
 }
 
-.services .service-cards .service-card.is-featured:focus-visible {
-  outline: 3px solid var(--palette-yellow);
-  outline-offset: 3px;
+.services .service-cards .service-card.is-featured .service-card-glare {
+  background: radial-gradient(
+    380px circle at var(--tilt-gx) var(--tilt-gy),
+    rgba(255, 227, 15, 0.14),
+    rgba(255, 255, 255, 0.05) 38%,
+    transparent 70%
+  );
 }
 
-.services .service-cards .service-card.is-featured .service-card-watermark,
-.services .service-cards .service-card.is-featured:not(:hover):not(:focus-visible) .service-card-watermark {
+.services .service-cards .service-card.is-featured .service-card-watermark {
   color: var(--palette-yellow);
   opacity: 0.09;
 }
@@ -3291,7 +3373,7 @@ main#main {
 .services .service-cards .service-card.is-featured:hover .service-card-watermark,
 .services .service-cards .service-card.is-featured:focus-visible .service-card-watermark {
   color: var(--palette-yellow);
-  opacity: 0.14;
+  opacity: 0.15;
 }
 
 .services .service-cards .service-card.is-featured .service-card-number {
@@ -3305,20 +3387,16 @@ main#main {
 }
 
 .services .service-cards .service-card.is-featured .service-card-description,
-.services .service-cards .service-card.is-featured:not(:hover):not(:focus-visible) .service-card-description,
-.services .service-cards .service-card.is-featured .service-card-list,
-.services .service-cards .service-card.is-featured:not(:hover):not(:focus-visible) .service-card-list {
+.services .service-cards .service-card.is-featured .service-card-list {
   color: #d6e2f5;
 }
 
-.services .service-cards .service-card.is-featured .service-card-list svg,
-.services .service-cards .service-card.is-featured:not(:hover):not(:focus-visible) .service-card-list svg {
+.services .service-cards .service-card.is-featured .service-card-list svg {
   background: rgba(255, 227, 15, .16);
   color: var(--palette-yellow);
 }
 
-.services .service-cards .service-card.is-featured .service-card-cta,
-.services .service-cards .service-card.is-featured:not(:hover):not(:focus-visible) .service-card-cta {
+.services .service-cards .service-card.is-featured .service-card-cta {
   border-color: var(--palette-yellow);
   background: var(--palette-yellow);
   color: #040506;
@@ -3331,8 +3409,7 @@ main#main {
   color: var(--palette-blue);
 }
 
-.services .service-cards .service-card.is-featured .service-card-cta-icon,
-.services .service-cards .service-card.is-featured:not(:hover):not(:focus-visible) .service-card-cta-icon {
+.services .service-cards .service-card.is-featured .service-card-cta-icon {
   background: rgba(4, 5, 6, .12);
   color: #040506;
 }
@@ -3341,6 +3418,44 @@ main#main {
 .services .service-cards .service-card.is-featured:focus-visible .service-card-cta-icon {
   background: #edf3ff;
   color: var(--palette-blue);
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .services .service-cards .service-card .service-card-top {
+    transform: translateZ(calc(var(--tilt-depth) * 16px));
+    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .services .service-cards .service-card h3 {
+    transform: translateZ(calc(var(--tilt-depth) * 24px));
+    transition: color .2s ease, transform .28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .services .service-cards .service-card .service-card-description {
+    transform: translateZ(calc(var(--tilt-depth) * 16px));
+    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .services .service-cards .service-card .service-card-list {
+    transform: translateZ(calc(var(--tilt-depth) * 12px));
+    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .services .service-cards .service-card .service-card-cta {
+    transform: translateZ(calc(var(--tilt-depth) * 28px));
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .services .service-cards .service-card-surface {
+    transform: none;
+    transform-style: flat;
+  }
+
+  .services .service-cards .service-card-glare {
+    display: none;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -3370,9 +3485,9 @@ main#main {
     gap: 14px;
   }
 
-  .services .service-cards .service-card {
+  .services .service-cards .service-card-surface {
     min-height: 0;
-    padding: 20px 18px 18px !important;
+    padding: 20px 18px 18px;
   }
 
   .services .service-cards .service-card .service-card-watermark {
@@ -3388,17 +3503,18 @@ main#main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services .service-cards .service-card,
+  .services .service-cards .service-card-surface,
   .services .service-cards .service-card .service-card-watermark,
-  .services .service-cards .service-card .service-card-cta,
   .services .service-cards .service-card .service-card-cta-icon {
-    transition: none;
     transform: none;
+    scale: 1;
   }
 
-  .services .service-cards .service-card .service-card-watermark,
-  .services .service-cards .service-card:hover .service-card-watermark,
-  .services .service-cards .service-card:focus-visible .service-card-watermark {
+  .services .service-cards .service-card-glare {
+    display: none;
+  }
+
+  .services .service-cards .service-card .service-card-watermark {
     transform: rotate(-10deg);
   }
 }
@@ -6009,6 +6125,12 @@ main#main {
 }
 
 /* Section A1: Advantages (#advantages) */
+@property --spot-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .advantages {
   position: relative;
   z-index: 2;
@@ -6084,13 +6206,20 @@ main#main {
 }
 
 .advantages .advantage-grid {
+  --spot-radius: 0px;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 18px;
   align-items: stretch;
 }
 
+.advantages .advantage-grid[data-spot-active="true"] {
+  --spot-radius: 280px;
+}
+
 .advantages .advantage-card {
+  --spot-x: -999px;
+  --spot-y: -999px;
   grid-column: span 4;
   position: relative;
   overflow: hidden;
@@ -6102,12 +6231,59 @@ main#main {
   border: 1px solid #d2dff3;
   border-radius: 16px;
   background: #fff;
+  transform: translate3d(0, 0, 0);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
+.advantages .advantage-card::before,
+.advantages .advantage-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.advantages .advantage-card::before {
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(0, 71, 189, 0.085),
+    rgba(0, 71, 189, 0.025) 45%,
+    transparent 72%
+  );
+  transition: opacity .24s ease;
+}
+
+.advantages .advantage-card::after {
+  z-index: 2;
+  padding: 1.5px;
+  opacity: 0;
+  background: radial-gradient(
+    var(--spot-radius, 280px) circle at var(--spot-x) var(--spot-y),
+    #0047bd 0%,
+    rgba(59, 115, 216, 0.5) 44%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity .22s ease, --spot-radius .24s ease-out;
+}
+
+.advantages .advantage-grid[data-spot-active="true"] .advantage-card::after {
+  opacity: 1;
+}
+
+.advantages .advantage-card[data-spot-hover="true"]::before {
+  opacity: 1;
+}
+
 .advantages .advantage-card:hover {
-  transform: translateY(-2px);
-  border-color: #8eb0ea;
+  transform: translate3d(0, -2px, 0);
+  border-color: #4e78cc;
   background: #fff;
   box-shadow: 0 14px 28px rgba(6, 36, 90, 0.09);
 }
@@ -6254,6 +6430,24 @@ main#main {
   border-top-color: var(--palette-yellow);
   background-color: #0b2e6e;
   box-shadow: 0 20px 38px rgba(6, 36, 90, 0.24);
+}
+
+.advantages .advantage-card.is-primary::before {
+  background: radial-gradient(
+    460px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 227, 15, 0.16),
+    rgba(255, 255, 255, 0.04) 44%,
+    transparent 72%
+  );
+}
+
+.advantages .advantage-card.is-primary::after {
+  background: radial-gradient(
+    var(--spot-radius, 280px) circle at var(--spot-x) var(--spot-y),
+    rgba(255, 227, 15, 0.92) 0%,
+    rgba(255, 227, 15, 0.34) 44%,
+    transparent 74%
+  );
 }
 
 .advantages .advantage-card.is-primary .advantage-card-icon,
@@ -6440,11 +6634,25 @@ main#main {
   }
 }
 
+@media (hover: none), (pointer: coarse) {
+  .advantages .advantage-card::before,
+  .advantages .advantage-card::after {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .advantages .advantage-card,
+  .advantages .advantage-card::before,
+  .advantages .advantage-card::after,
   .advantages .advantage-card-icon,
   .advantages .advantage-card-number {
-    transition: none;
+    transition: none !important;
+  }
+
+  .advantages .advantage-card::before,
+  .advantages .advantage-card::after {
+    display: none;
   }
 
   .advantages .advantage-card:hover,
